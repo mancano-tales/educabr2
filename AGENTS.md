@@ -1,9 +1,9 @@
 # AGENTS.md — educabr2
 
-<!-- BEGIN governanca-comum v2026-12-01b (fonte: hub, tools/governanca-comum; não editar aqui) -->
+<!-- BEGIN governanca-comum v2026-12-01c (fonte: hub, tools/governanca-comum; não editar aqui) -->
 ## Governança comum do ecossistema
 
-> Bloco mantido no hub (`mancano-tales/mancano-repo-hub`, `tools/governanca-comum/`) e copiado para
+> Bloco mantido no hub (`mancano-tales/repo-hub`, `tools/governanca-comum/`) e copiado para
 > cada repositório por `tools/sync_governanca.py`. **Não edite aqui**: edite no hub e sincronize. O que
 > é específico deste repositório fica **fora** deste bloco e prevalece em caso de conflito.
 
