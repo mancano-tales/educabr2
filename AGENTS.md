@@ -2,7 +2,7 @@
 
 ## Governança comum do ecossistema
 
-> Bloco mantido no hub (`mancano-tales/mancano-repo-hub`,
+> Bloco mantido no hub (`mancano-tales/repo-hub`,
 > `tools/governanca-comum/`) e copiado para cada repositório por
 > `tools/sync_governanca.py`. **Não edite aqui**: edite no hub e
 > sincronize. O que é específico deste repositório fica **fora** deste
