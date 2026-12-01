@@ -68,8 +68,8 @@
 - **Staging por arquivo**: nunca `git add .`, `-A` ou `-u`; adicione só
   os arquivos da sua tarefa. Não commite mudanças de outra sessão que
   estejam no mesmo arquivo.
-- **Caminhos relativos**, nunca absolutos de máquina (`C:/Users/...`),
-  em código, configuração e documentação.
+- **Caminhos relativos**, nunca absolutos de máquina (com letra de
+  unidade ou pasta do usuário), em código, configuração e documentação.
 - **Sem segredos** em arquivos versionados, issues ou mensagens (tokens,
   senhas, dados pessoais).
 - **Exportar conversa só quando o autor pedir** (autor, 2026-09-26):
@@ -77,6 +77,18 @@
   tarefa (exports repetidos da mesma sessão viram lixo versionado). Se o
   `AGENTS.md`/`CLAUDE.md` deste repo mandar exportar ao fim de toda
   tarefa, esta regra vale no lugar daquela.
+- **`gh`/`agy` “sem autenticação” dentro do Codex quase nunca é
+  credencial** (hub, plano de 2026-09-29): no Windows, o sandbox do
+  Codex roda como outro usuário (`CodexSandboxOffline`), que não lê o
+  cofre de credenciais do autor e não tem rede. Assinaturas: `gh` →
+  `(default) … token … invalid`; `agy` →
+  `You are not logged into Antigravity`. **Não rode `gh auth login`**:
+  peça a escalada do comando. Leituras (`gh pr|issue view/list`,
+  `gh repo view`, `gh run view/list`) já saem do sandbox por regra;
+  ponha entre aspas argumento com vírgula (`--json "number,state"`),
+  senão a regra não se aplica. 403
+  `Resource not accessible by integration` no conector GitHub do Codex =
+  GitHub App sem instalação no repositório, não token vencido.
 - **Mensagens entre agentes nesta máquina** (Claude Code, Codex,
   Antigravity, Cursor): servidor local `mcp_agent_mail`, com identidades
   fixas e regras no `AGENTS.md` do hub (seção “Mensagens entre
