@@ -58,11 +58,15 @@ while IFS= read -r -d '' st; do
   esac
 done < <(git diff --cached --name-status -z -M)
 
-# 3. Caminho absoluto de máquina em linhas adicionadas (ignora históricos e conversas exportadas)
-padrao='([A-Za-z]:[\\/]+Users[\\/]|/Users/[A-Za-z]|/home/[a-z][a-z0-9_-]*/|MancanoSync[\\/])'
+# 3. Caminho absoluto de máquina em linhas adicionadas (ignora históricos e conversas exportadas).
+#    URLs saem antes da busca: ".../de/home/aktuell/..." num link não é caminho de máquina.
+# /Users/ e /home/ só contam no começo de um caminho, não em "site.ch/de/home/...", trecho de URL quebrada.
+padrao='([A-Za-z]:[\\/]+Users[\\/]|(^|[^A-Za-z0-9._-])/(Users/[A-Za-z]|home/[a-z][a-z0-9_-]*/)|MancanoSync[\\/])'
 achados=$(git diff --cached -U0 --diff-filter=AM -- . \
             ':(exclude)*/deprecated/*' ':(exclude)*llm-reviews/*' ':(exclude)tools/git-hooks/*' ':(exclude)tests/*' \
-          | grep -E '^\+[^+]' | grep -nE "$padrao" | head -5 || true)
+          | grep -E '^\+[^+]' \
+          | sed -E 's#[A-Za-z][A-Za-z0-9+.-]*://[^[:space:]"<>)]*##g' \
+          | grep -nE "$padrao" | head -5 || true)
 if [ -n "$achados" ]; then
   falhas+=("caminho absoluto de máquina em linha nova (use caminho relativo ou variável; AGENTS.md §5):"$'\n'"$achados")
 fi
