@@ -1,6 +1,6 @@
 # AGENTS.md — educabr2
 
-<!-- BEGIN governanca-comum v2026-12-01c (fonte: hub, tools/governanca-comum; não editar aqui) -->
+<!-- BEGIN governanca-comum v2026-12-03 (fonte: hub, tools/governanca-comum; não editar aqui) -->
 ## Governança comum do ecossistema
 
 > Bloco mantido no hub (`mancano-tales/repo-hub`, `tools/governanca-comum/`) e copiado para
@@ -46,6 +46,9 @@
   commite mudanças de outra sessão que estejam no mesmo arquivo.
 - **Caminhos relativos**, nunca absolutos de máquina (com letra de unidade ou pasta do usuário), em código, configuração e
   documentação.
+- **Nomes de pastas e arquivos em inglês** (autor, 2026-12-03), legíveis e sem prefixos numéricos
+  (`hr-documents/`, não `01-rh/`): vale para o repositório, o disco e o Drive. O conteúdo segue o idioma
+  do texto (governança e notas em português). Nomes antigos em português não se renomeiam sem o autor.
 - **Sem segredos** em arquivos versionados, issues ou mensagens (tokens, senhas, dados pessoais).
 - **Exportar conversa só quando o autor pedir** (autor, 2026-09-26): nunca por iniciativa própria
   nem como passo automático de fim de tarefa (exports repetidos da mesma sessão viram lixo
