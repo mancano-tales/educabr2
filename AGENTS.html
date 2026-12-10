@@ -42,7 +42,7 @@
 
 <div id="agentsmd--educabr2" class="section level1">
 
-<!-- BEGIN governanca-comum v2026-12-01c (fonte: hub, tools/governanca-comum; não editar aqui) -->
+<!-- BEGIN governanca-comum v2026-12-03 (fonte: hub, tools/governanca-comum; não editar aqui) -->
 <div class="section level2">
 <h2 id="governança-comum-do-ecossistema">Governança comum do ecossistema<a class="anchor" aria-label="anchor" href="#governan%C3%A7a-comum-do-ecossistema"></a></h2>
 <blockquote>
@@ -74,6 +74,8 @@
 <li>
 <strong>Caminhos relativos</strong>, nunca absolutos de máquina (com letra de unidade ou pasta do usuário), em código, configuração e documentação.</li>
 <li>
+<strong>Nomes de pastas e arquivos em inglês</strong> (autor, 2026-12-03), legíveis e sem prefixos numéricos (<code>hr-documents/</code>, não <code>01-rh/</code>): vale para o repositório, o disco e o Drive. O conteúdo segue o idioma do texto (governança e notas em português). Nomes antigos em português não se renomeiam sem o autor.</li>
+<li>
 <strong>Sem segredos</strong> em arquivos versionados, issues ou mensagens (tokens, senhas, dados pessoais).</li>
 <li>
 <strong>Exportar conversa só quando o autor pedir</strong> (autor, 2026-09-26): nunca por iniciativa própria nem como passo automático de fim de tarefa (exports repetidos da mesma sessão viram lixo versionado). Se o <code>AGENTS.md</code>/<code>CLAUDE.md</code> deste repo mandar exportar ao fim de toda tarefa, esta regra vale no lugar daquela.</li>
@@ -101,7 +103,7 @@
 <span></span>
 <span><span class="co"># Full CRAN check</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">rcmdcheck</span><span class="fu">::</span><span class="fu">rcmdcheck</span><span class="op">(</span>args <span class="op">=</span> <span class="st">"--as-cran"</span><span class="op">)</span></span>
+<span><span class="fu">rcmdcheck</span><span class="fu">::</span><span class="fu"><a href="http://r-lib.github.io/rcmdcheck/reference/rcmdcheck.html" class="external-link">rcmdcheck</a></span><span class="op">(</span>args <span class="op">=</span> <span class="st">"--as-cran"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Regenerate documentation</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span></span>
