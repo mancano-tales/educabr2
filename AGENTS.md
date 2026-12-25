@@ -1,6 +1,6 @@
 # AGENTS.md — educabr2
 
-<!-- BEGIN governanca-comum v2026-12-24 (fonte: hub, tools/governanca-comum; não editar aqui) -->
+<!-- BEGIN governanca-comum v2026-12-25 (fonte: hub, tools/governanca-comum; não editar aqui) -->
 ## Governança comum do ecossistema
 
 > Bloco mantido no hub (`mancano-tales/repo-hub`, `tools/governanca-comum/`) e copiado para
@@ -25,7 +25,7 @@
   cria desencontro com agentes na nuvem, que só veem o GitHub. Se o remoto tiver commits novos, integre
   antes (merge, nunca `force-push`) e depois envie.
 - **O `NEWS.md` foi aposentado** (autor, 2026-09-28; hub, issue #37): o arquivo e as ferramentas que o
-  mantinham ficam congelados em `repo-governance/deprecated/`. **Não crie, não edite e não recrie** o
+  mantinham ficam congelados na pasta `deprecated/` de governança do repo (nos repos migrados: `docs/deprecated/`). **Não crie, não edite e não recrie** o
   `NEWS.md` nem fragmentos; se uma skill mandar escrever nele, esta regra vale no lugar dela. **Sem
   exceção para pacote R** (autor, 2026-09-29: "Não quero exceção no pacote R").
 - **Todo commit leva o trailer `Agent:`**, no fim da mensagem: `Agent: <harness> / <modelo> / <plataforma>`
@@ -49,12 +49,10 @@
 - **Nomes de pastas e arquivos em inglês** (autor, 2026-12-03), legíveis e sem prefixos numéricos
   (`hr-documents/`, não `01-rh/`): vale para o repositório, o disco e o Drive. O conteúdo segue o idioma
   do texto (governança e notas em português). Nomes antigos em português não se renomeiam sem o autor.
-- **Textos lidos têm uma base única** (autor, 2026-12-24): o repositório `mancano-tales/annotated-bibliography`
-  (pasta irmã `annotated-bibliography/`; na nuvem, o GitHub). Procure a obra pela chave BibTeX no
-  `index.tsv` de lá: ele leva ao item do Zotero, ao PDF oficial no Drive, ao texto integral em Markdown e às
-  notas. Texto extraído de PDF e nota de leitura são salvos lá, nunca aqui; obra nova entra com
-  `python tools/library.py add <citekey>`, rodado lá. Aqui fica só o ponteiro. Texto integral nunca vai
-  para repositório público.
+- **Sistema centralizado de referências, PDFs e leituras** (autor, 2026-12-24 e 2026-12-25; hub `#73`):
+  - **Referências e `.bib`**: Zotero + Better BibTeX + ZotMoov são a fonte única; obra nova entra no Zotero primeiro e nunca se edita `.bib` exportado à mão. A organização do Zotero, a fila pessoal (`queue.json`), o catálogo completo de PDFs no Drive (`catalog/pdfs-drive.tsv`, via `rclone` com `drive_id`) e as estatísticas da biblioteca (`exports/library-stats.json`) ficam em `mancano-tales/bibliothek` (pasta irmã `biblioteca/`).
+  - **Textos lidos, notas e fichamentos**: a base única é `mancano-tales/annotated-bibliography` (apelido **AB**, pasta irmã `annotated-bibliography/`; na nuvem, o GitHub). Procure a obra pela chave BibTeX no `index.tsv` de lá: ele leva ao item do Zotero, ao PDF oficial no Drive (`pdf` e `drive_id`), ao texto integral em Markdown (`fulltext/<citekey>.md`), às notas (`notes/<citekey>.md`) e aos fichamentos (`extended-systematic-analysis-notes/<citekey>.qmd`). Texto extraído de PDF e nota de leitura são salvos lá, nunca aqui; obra nova entra com `python tools/library.py add <citekey>`, rodado lá. Aqui fica só o ponteiro. PDFs e texto integral nunca vão para repositório público.
+  - **Privacidade**: o catálogo de PDFs, os dados da fila e as estatísticas permanecem nos repositórios privados e no Workstation autenticado. A existência de uma exportação sanitizada não autoriza publicação. Em projetos públicos guarde apenas referências bibliográficas adequadas, nunca IDs, caminhos privados, filas ou textos integrais.
 - **Sem segredos** em arquivos versionados, issues ou mensagens (tokens, senhas, dados pessoais).
 - **Exportar conversa só quando o autor pedir** (autor, 2026-09-26): nunca por iniciativa própria
   nem como passo automático de fim de tarefa (exports repetidos da mesma sessão viram lixo
