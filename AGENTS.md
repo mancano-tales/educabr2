@@ -1,6 +1,6 @@
 # AGENTS.md — educabr2
 
-<!-- BEGIN governanca-comum v2026-12-03 (fonte: hub, tools/governanca-comum; não editar aqui) -->
+<!-- BEGIN governanca-comum v2026-12-24 (fonte: hub, tools/governanca-comum; não editar aqui) -->
 ## Governança comum do ecossistema
 
 > Bloco mantido no hub (`mancano-tales/repo-hub`, `tools/governanca-comum/`) e copiado para
@@ -49,6 +49,12 @@
 - **Nomes de pastas e arquivos em inglês** (autor, 2026-12-03), legíveis e sem prefixos numéricos
   (`hr-documents/`, não `01-rh/`): vale para o repositório, o disco e o Drive. O conteúdo segue o idioma
   do texto (governança e notas em português). Nomes antigos em português não se renomeiam sem o autor.
+- **Textos lidos têm uma base única** (autor, 2026-12-24): o repositório `mancano-tales/annotated-bibliography`
+  (pasta irmã `annotated-bibliography/`; na nuvem, o GitHub). Procure a obra pela chave BibTeX no
+  `index.tsv` de lá: ele leva ao item do Zotero, ao PDF oficial no Drive, ao texto integral em Markdown e às
+  notas. Texto extraído de PDF e nota de leitura são salvos lá, nunca aqui; obra nova entra com
+  `python tools/library.py add <citekey>`, rodado lá. Aqui fica só o ponteiro. Texto integral nunca vai
+  para repositório público.
 - **Sem segredos** em arquivos versionados, issues ou mensagens (tokens, senhas, dados pessoais).
 - **Exportar conversa só quando o autor pedir** (autor, 2026-09-26): nunca por iniciativa própria
   nem como passo automático de fim de tarefa (exports repetidos da mesma sessão viram lixo
