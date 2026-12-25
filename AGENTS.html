@@ -42,7 +42,7 @@
 
 <div id="agentsmd--educabr2" class="section level1">
 
-<!-- BEGIN governanca-comum v2026-12-24 (fonte: hub, tools/governanca-comum; não editar aqui) -->
+<!-- BEGIN governanca-comum v2026-12-25 (fonte: hub, tools/governanca-comum; não editar aqui) -->
 <div class="section level2">
 <h2 id="governança-comum-do-ecossistema">Governança comum do ecossistema<a class="anchor" aria-label="anchor" href="#governan%C3%A7a-comum-do-ecossistema"></a></h2>
 <blockquote>
@@ -61,7 +61,7 @@
 <li>
 <strong>Push logo depois do commit</strong> (autor, 2026-09-26: “não precisa segurar pushes”): commit local parado cria desencontro com agentes na nuvem, que só veem o GitHub. Se o remoto tiver commits novos, integre antes (merge, nunca <code>force-push</code>) e depois envie.</li>
 <li>
-<strong>O <code>NEWS.md</code> foi aposentado</strong> (autor, 2026-09-28; hub, issue #37): o arquivo e as ferramentas que o mantinham ficam congelados em <code>repo-governance/deprecated/</code>. <strong>Não crie, não edite e não recrie</strong> o <code>NEWS.md</code> nem fragmentos; se uma skill mandar escrever nele, esta regra vale no lugar dela. <strong>Sem exceção para pacote R</strong> (autor, 2026-09-29: “Não quero exceção no pacote R”).</li>
+<strong>O <code>NEWS.md</code> foi aposentado</strong> (autor, 2026-09-28; hub, issue #37): o arquivo e as ferramentas que o mantinham ficam congelados na pasta <code>deprecated/</code> de governança do repo (nos repos migrados: <code>docs/deprecated/</code>). <strong>Não crie, não edite e não recrie</strong> o <code>NEWS.md</code> nem fragmentos; se uma skill mandar escrever nele, esta regra vale no lugar dela. <strong>Sem exceção para pacote R</strong> (autor, 2026-09-29: “Não quero exceção no pacote R”).</li>
 <li>
 <strong>Todo commit leva o trailer <code>Agent:</code></strong>, no fim da mensagem: <code>Agent: &lt;harness&gt; / &lt;modelo&gt; / &lt;plataforma&gt;</code> (ex.: <code>Agent: Codex / GPT-6 / desktop</code>; o autor usa <code>Agent: humano</code>), mais <code>Refs: #N</code> quando houver issue. Assunto em Conventional Commits; corpo com um parágrafo curto do <strong>porquê</strong>. Codex e Antigravity commitam com a identidade git do autor: sem o <code>Agent:</code>, não há como saber quem fez. O hook <code>tools/git-hooks/commit-msg</code> e o workflow <code>commit-attribution</code> checam.</li>
 <li>
@@ -76,7 +76,14 @@
 <li>
 <strong>Nomes de pastas e arquivos em inglês</strong> (autor, 2026-12-03), legíveis e sem prefixos numéricos (<code>hr-documents/</code>, não <code>01-rh/</code>): vale para o repositório, o disco e o Drive. O conteúdo segue o idioma do texto (governança e notas em português). Nomes antigos em português não se renomeiam sem o autor.</li>
 <li>
-<strong>Textos lidos têm uma base única</strong> (autor, 2026-12-24): o repositório <code>mancano-tales/annotated-bibliography</code> (pasta irmã <code>annotated-bibliography/</code>; na nuvem, o GitHub). Procure a obra pela chave BibTeX no <code>index.tsv</code> de lá: ele leva ao item do Zotero, ao PDF oficial no Drive, ao texto integral em Markdown e às notas. Texto extraído de PDF e nota de leitura são salvos lá, nunca aqui; obra nova entra com <code>python tools/library.py add &lt;citekey&gt;</code>, rodado lá. Aqui fica só o ponteiro. Texto integral nunca vai para repositório público.</li>
+<strong>Sistema centralizado de referências, PDFs e leituras</strong> (autor, 2026-12-24 e 2026-12-25; hub <code>#73</code>):
+<ul><li>
+<strong>Referências e <code>.bib</code></strong>: Zotero + Better BibTeX + ZotMoov são a fonte única; obra nova entra no Zotero primeiro e nunca se edita <code>.bib</code> exportado à mão. A organização do Zotero, a fila pessoal (<code>queue.json</code>), o catálogo completo de PDFs no Drive (<code>catalog/pdfs-drive.tsv</code>, via <code>rclone</code> com <code>drive_id</code>) e as estatísticas da biblioteca (<code>exports/library-stats.json</code>) ficam em <code>mancano-tales/bibliothek</code> (pasta irmã <code>biblioteca/</code>).</li>
+<li>
+<strong>Textos lidos, notas e fichamentos</strong>: a base única é <code>mancano-tales/annotated-bibliography</code> (apelido <strong>AB</strong>, pasta irmã <code>annotated-bibliography/</code>; na nuvem, o GitHub). Procure a obra pela chave BibTeX no <code>index.tsv</code> de lá: ele leva ao item do Zotero, ao PDF oficial no Drive (<code>pdf</code> e <code>drive_id</code>), ao texto integral em Markdown (<code>fulltext/&lt;citekey&gt;.md</code>), às notas (<code>notes/&lt;citekey&gt;.md</code>) e aos fichamentos (<code>extended-systematic-analysis-notes/&lt;citekey&gt;.qmd</code>). Texto extraído de PDF e nota de leitura são salvos lá, nunca aqui; obra nova entra com <code>python tools/library.py add &lt;citekey&gt;</code>, rodado lá. Aqui fica só o ponteiro. PDFs e texto integral nunca vão para repositório público.</li>
+<li>
+<strong>Privacidade</strong>: o catálogo de PDFs, os dados da fila e as estatísticas permanecem nos repositórios privados e no Workstation autenticado. A existência de uma exportação sanitizada não autoriza publicação. Em projetos públicos guarde apenas referências bibliográficas adequadas, nunca IDs, caminhos privados, filas ou textos integrais.</li>
+</ul></li>
 <li>
 <strong>Sem segredos</strong> em arquivos versionados, issues ou mensagens (tokens, senhas, dados pessoais).</li>
 <li>
